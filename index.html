@@ -68,7 +68,7 @@ button{font:inherit;color:inherit}
 #title{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;text-align:center;overflow:auto;background:radial-gradient(ellipse at 50% 45%,#fbf0d9ee 30%,#fbf0d988 75%)}
 .tl{display:grid;justify-items:center;gap:10px;width:min(560px,100%)}
 .tsub{margin:0;color:var(--red)}
-.tlogo{font-size:clamp(46px,12vw,82px);line-height:1.02;color:#fff;text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),4px 4px 0 var(--ink),-4px 4px 0 var(--ink),4px -4px 0 var(--ink),-4px -4px 0 var(--ink),0 9px 0 var(--red);margin:0 0 6px;font-weight:normal}
+.tlogo{font-size:clamp(46px,12vw,82px);line-height:1.3;color:#fff;text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),4px 4px 0 var(--ink),-4px 4px 0 var(--ink),4px -4px 0 var(--ink),-4px -4px 0 var(--ink),0 9px 0 var(--red);margin:0 0 6px;font-weight:normal}
 .tart{display:flex;align-items:flex-end;gap:10px;height:clamp(130px,26vh,210px)}
 .tart img{height:100%;image-rendering:pixelated}
 .tart img.cat{height:55%}
@@ -193,6 +193,9 @@ img.ic{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;ma
 #credits .end p{font-size:40px;letter-spacing:.3em;margin:0;color:#fff}
 @keyframes roll{to{transform:translateY(calc(-100% - 100vh))}}
 @keyframes fin{from{opacity:0}}
+
+.tbrand{display:inline-block;font-size:clamp(16px,3.2vw,22px);letter-spacing:.35em;padding:3px 10px 3px 16px;color:#fff;background:var(--ink);margin:0 0 6px}
+.tcourse{font-size:clamp(17px,3.6vw,24px);letter-spacing:.3em;color:var(--ink);margin:2px 0 4px;padding-left:.3em}
 </style>
 </head>
 <body>
@@ -250,7 +253,7 @@ img.ic{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;ma
 </div>
 <div id="title">
   <div class="tl">
-    <h1 class="tlogo">轉生<br>創業島</h1><i class="spk" style="left:8%;top:4%"></i><i class="spk" style="right:6%;top:14%;animation-delay:.6s"></i><i class="spk" style="left:14%;top:30%;animation-delay:1.1s;width:6px;height:6px"></i><i class="spk" style="right:16%;top:2%;animation-delay:1.5s;width:5px;height:5px"></i>
+    <div class="tbrand">TNDA</div><h1 class="tlogo">轉生<br>創業島</h1><div class="tcourse">數位創意創業思維</div><i class="spk" style="left:8%;top:4%"></i><i class="spk" style="right:6%;top:14%;animation-delay:.6s"></i><i class="spk" style="left:14%;top:30%;animation-delay:1.1s;width:6px;height:6px"></i><i class="spk" style="right:16%;top:2%;animation-delay:1.5s;width:5px;height:5px"></i>
     <div class="tart" id="tArt"></div>
     <form class="field" id="startForm">
       <input id="nameIn" maxlength="8" placeholder="輸入你的名字" aria-label="玩家名字" value="玩家A">
@@ -258,7 +261,6 @@ img.ic{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;ma
     </form>
     <button class="btn" id="contBtn" type="button" hidden style="background:#84c669;color:#3f2631">繼續上次進度</button>
     <p class="note">電腦：方向鍵移動，空白鍵對話，C 看知識卡｜手機：十字鍵移動，A 鍵對話</p>
-    <p class="note">題目依 W1–W15 課堂筆記整理</p>
   </div>
 </div>
 <script>
