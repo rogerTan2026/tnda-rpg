@@ -203,6 +203,19 @@ body.mgo #game,body.mgo #vig,body.mgo #battle,body.mgo #hud,body.mgo #miniWrap,b
 
 #muteBtn{position:fixed;right:10px;top:56px;z-index:95;font:inherit;font-size:13px;padding:4px 10px;cursor:pointer;color:var(--ink);background:#fbf0d9;border:2px solid var(--ink);opacity:.85}
 #muteBtn:hover{opacity:1}
+
+.paper{display:flex;flex-direction:column;align-items:center}
+.paper h2{padding-left:.2em}
+.paper .cbody{display:flex;flex-direction:column;align-items:center;line-height:1.7}
+.paper .cbody span{white-space:nowrap;font-size:clamp(13px,3.6vw,16px)}
+.paper .art{height:auto;gap:12px;align-items:flex-end;margin:14px 0 8px}
+.paper .art img{height:auto;max-width:none}
+.citems{max-width:calc(6 * 36px);gap:4px}
+.paper .stars{margin:4px 0}
+.cdate{font-size:14px;margin:2px 0 10px!important}
+#rollBtn{margin:0 auto}
+.paper .credit{margin-top:12px!important;max-width:440px}
+body:has(#cert:not([hidden])) #muteBtn,body:has(#credits:not([hidden])) #muteBtn{display:none}
 </style>
 </head>
 <body>
@@ -249,12 +262,12 @@ body.mgo #game,body.mgo #vig,body.mgo #battle,body.mgo #hud,body.mgo #miniWrap,b
     <h2>結業證書</h2>
     <p>茲不能證明</p>
     <div class="who" id="cName"></div>
-    <p>修畢 TNDA「數位創意創業思維」課程，<br>並擊敗 Lv.99 企業戰士．漢軒<br>與 Lv.99 平面設計師戰士．庭安。</p>
+    <p class="cbody"><span>修畢 TNDA「數位創意創業思維」課程，</span><span>並擊敗 Lv.99 企業戰士．漢軒</span><span>與 Lv.99 平面設計師戰士．庭安。</span></p>
     <div class="art" id="cArt"></div>
     <div class="citems" id="cItems"></div>
     <div class="stars" id="cStars"></div>
-    <p id="cDate" style="font-size:14px"></p>
-    <button class="btn" id="rollBtn" type="button" style="margin-top:8px">片尾名單 ▶</button>
+    <p id="cDate" class="cdate"></p>
+    <button class="btn" id="rollBtn" type="button">片尾名單 ▶</button>
     <p class="credit">素材：Kenney Tiny Town、UI Pack Pixel Adventure（CC0）｜特效：pixelfx by Patch & Hugo Duprez（MIT）、Pixel Effects Pack by Davit Masia & CodeManu</p>
   </div>
 </div>
@@ -1367,7 +1380,7 @@ function catGame(){return new Promise(res=>{
 /* ---------- certificate ---------- */
 function showCert(){$('cName').textContent=name;{const tot=STAGES.reduce((a,s)=>a+s.qs.length,0);$('cStars').textContent=`★ ${stars} / ${tot}`;}
   const d=new Date();$('cDate').textContent=`創業島 TNDA　${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
-  const a=$('cArt');a.innerHTML='';[['hx',S_.hxMini],['ta',S_.taMini],['cat',S_.cat]].forEach(([k,s])=>{const i=document.createElement('img');i.src=url(s,4);i.alt='';if(k==='cat')i.className='cat';a.append(i)});
+  const a=$('cArt');a.innerHTML='';[['hx',S_.hxMini,4],['ta',S_.taMini,4],['cat',S_.cat,2]].forEach(([k,s,z])=>{const i=document.createElement('img');i.src=url(s,z);i.alt='';i.width=s.width*z;i.height=s.height*z;a.append(i)});
   {const ci=$('cItems');ci.innerHTML='';STAGES.forEach(s=>{if(s.done)ci.append(icImg(s.item.k))})}$('cert').hidden=false;setTimeout(()=>document.body.classList.add('lock'),50)}
 $('again').addEventListener('click',e=>{e.stopPropagation();location.reload()});
 function rollCredits(){snd('applause',.5);$('cert').hidden=true;const c=$('credits');c.hidden=false;const r=$('roll');r.style.animation='none';void r.offsetWidth;r.style.animation='';$('cEnd').hidden=true;r.hidden=false}
