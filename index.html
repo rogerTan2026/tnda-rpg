@@ -54,7 +54,7 @@ button{font:inherit;color:inherit}
 #redf.on{animation:rf .45s}
 @keyframes rf{0%{opacity:.5}100%{opacity:0}}
 #white{position:fixed;inset:0;z-index:39;background:#fff;opacity:0;pointer-events:none}
-#mg{position:fixed;inset:0;z-index:20;background:#3f2631cc;display:grid;place-items:center;padding:12px}
+#mg{position:fixed;inset:0;z-index:20;background:#2a1d27;display:grid;place-items:center;padding:12px}
 #mg .panel{width:min(780px,100%);padding:12px 14px 14px}
 #mg h3{margin:0;color:var(--red);font-size:20px;font-weight:normal}
 #mg p{margin:0 0 10px;font-size:15px}
@@ -198,6 +198,8 @@ img.ic{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;ma
 .tcourse{font-size:clamp(17px,3.6vw,24px);letter-spacing:.3em;color:var(--ink);margin:2px 0 4px;padding-left:.3em}
 
 #title .maker{position:absolute;left:0;right:0;bottom:10px;font-size:12px;letter-spacing:.2em;color:var(--ink);opacity:.4;pointer-events:none}
+
+body.mgo #game,body.mgo #vig,body.mgo #battle,body.mgo #hud,body.mgo #miniWrap,body.mgo #dlg{visibility:hidden}
 </style>
 </head>
 <body>
@@ -711,7 +713,7 @@ function draw(){
 
 /* ---------- driver ---------- */
 function step(dt){
-  dt = Math.min(.033, Math.max(0, dt)); t += dt;
+  dt = Math.min(.07, Math.max(0, dt)); t += dt;
   if (hud.flash > 0) hud.flash -= dt;
   if (state === 'running') update(dt);
   else if (state === 'ready'){ moveClouds(12 * dt); fox.anim += dt * V0 * .03; }
@@ -1252,7 +1254,7 @@ function update(dt){clock+=dt;flashW=Math.max(0,flashW-dt*2.5);shake=Math.max(0,
       if(!b){p.moving=true;p.t=0;p.from=[p.x,p.y];p.to=[nx,ny]}else if(b.bump&&b.talk)run(b.talk)}}}
 let stepN=0;function afterStep(){if(++stepN%5===0)save();if(!summitDone&&p.y<=4)run(summit)}
 let lastT=performance.now();
-const MGEL=$('mg');function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;if(MGEL.hidden){update(dt);render();drawMini()}requestAnimationFrame(loop)}
+const MGEL=$('mg');let _mo=false;function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const mo=!MGEL.hidden;if(mo!==_mo){_mo=mo;document.body.classList.toggle('mgo',mo)}if(!mo){update(dt);render();drawMini()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
 /* ---------- minigame shell ---------- */
@@ -1277,7 +1279,7 @@ function digGame(){return new Promise(res=>{
   c.onpointerleave=()=>{if(!keyDig)G.leave()};
   mgDir=(d,on)=>{if(d==='left'||d==='right'){on?dirs.add(d):dirs.delete(d)}};
   mgKey=(down,rep)=>{if(down){if(rep)return;if(!started){begin();return}if(end)return;keyDig=true;G.move(digX);G.down(digX)}else{G.up()}};
-  function frameFn(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  function frameFn(now){const dt=Math.min(.07,(now-last)/1000);last=now;
     if(dirs.size){keyDig=true;digX=Math.max(140,Math.min(G.W-30,digX+(dirs.has('right')?1:-1)*220*dt));G.move(digX)}
     if(started&&!end){G.step(dt);const f=G.falls;if(f>seen){seen=f;mgPop('不酷！',90,60,{c})}
       if(f>=1&&!end){end=1.4;win=true;setTimeout(()=>{G.pause();mgMsg('成功！老師掉進坑裡了！',true)},900)}
@@ -1321,7 +1323,7 @@ function catGame(){return new Promise(res=>{
     const px=Math.round(Math.max(8,Math.min(W-8,it.x+it.w/2))),py=Math.round(Math.max(10,it.y+10));
     if(it.pil){lives--;it.st='gone';mgPop('那是抱枕！',px,py,m);m.fx.push(createFx(FX.heartLost,{x:px,y:py}))}
     else{it.st='push';it.t=0;pushed++;mgPop('喵～',px,py,m);m.fx.push(createFx(FX.poof,{x:px,y:H-4}))}}
-  function frameFn(now){const dt=Math.min(.05,(now-last)/1000);last=now;run+=dt;for(const f of m.fx)f.update(dt);m.fx=m.fx.filter(f=>!f.done());
+  function frameFn(now){const dt=Math.min(.07,(now-last)/1000);last=now;run+=dt;for(const f of m.fx)f.update(dt);m.fx=m.fx.filter(f=>!f.done());
     if(started&&!end){el+=dt;
       if(!it){next-=dt;if(next<=0){spawn();next=Math.max(.2,.6-pushed*.05)}}
       else{it.t+=dt;
