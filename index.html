@@ -795,10 +795,9 @@ const STAGES=[
   card:'人比事重要。售價約為成本 5 倍；先用問卷、意願登記驗證需求；現金流決定存續；預算分階段投入，設好停損指標。'},
  {w:'W12',name:'W12・MVP 檢視',guard:'原型工匠',look:'crafter',
   intro:['叮叮噹噹……我是原型工匠。','你的 MVP，經得起檢視嗎？'],
-  qs:[{q:'Demo MVP 時，畫面要怎麼準備？',o:['放空白畫面讓評審想像','放完整的示範資料','只放文字說明','不準備，現場做'],a:1},
-      {q:'投入大量 UI 設計之前，最該先確認什麼？',o:['配色流不流行','核心功能做不做得出來','競品的 logo','簡報動畫'],a:1},
+  qs:[{q:'投入大量 UI 設計之前，最該先確認什麼？',o:['配色流不流行','核心功能做不做得出來','競品的 logo','簡報動畫'],a:1},
       {q:'MVP 的第一批測試對象，老師建議是誰？',o:['投資人','隨機網友','自己和身邊的朋友','競爭對手的用戶'],a:2}],
-  card:'用英雄旅程包裝簡報，Demo 要放完整示範資料。垂直切片、美麗角落；先驗證 API。第一款 MVP 失敗很正常，重點是累積判斷力。'},
+  card:'用英雄旅程包裝簡報。垂直切片、美麗角落；先驗證 API。第一款 MVP 失敗很正常，重點是累積判斷力。'},
  {w:'W13',name:'W13・創業經驗談（三）',guard:'寶箱怪',look:'mimic',
   intro:['嘎嘎……你以為我是寶箱嗎？','寶箱常藏在死路裡。想過去，先答題。'],
   qs:[{q:'學生團隊做遊戲，最常見的失敗原因是？',o:['美術風格不一','規格開太大','沒錢買設備','找不到配音'],a:1},
@@ -811,7 +810,6 @@ const STAGES=[
       {q:'想營造古典、有人味的感覺，比較適合哪種字體？',o:['襯線體','無襯線體','像素字','都一樣'],a:0},
       {q:'下列哪個字體誕生於 1927 年？',o:['Futura','Trajan','Didot','Helvetica'],a:0},
       {q:'老師在課堂上說，Apple 成功的關鍵之一是什麼？',o:['廣告做最多','老闆很懂字體','價格最便宜','員工最多'],a:1},
-      {q:'普天宮換上流行專輯風的字體之後，結果怎麼樣？',o:['爆紅成為觀光景點','翻車，後來改回傳統乾淨的版本','得到年度設計大獎','完全沒人發現'],a:1},
       {q:'電影《阿凡達》的 logo 用了哪個在歐美常被嘲笑的字體？',o:['Helvetica','Futura','Papyrus','Didot'],a:2}],
   card:'選字體要回到受眾。三參數：襯線、字重、字級。步驟：襯線與否 → 打出品牌名比較 → 壓力測試缺字 → 決定粗細。'},
  {w:'W15',name:'W15・接案學',guard:'報價商人',look:'merchant',
@@ -1130,11 +1128,7 @@ async function bossHX(){
   showBattle('hx');const N='企業戰士．漢軒';
   await say(N,'（Lv.99 企業戰士擺出了戰鬥姿勢！）',POR.hx);
   for(const q of HX_Q){const ok=await ask(q,N);
-    if(ok){await hitBoss(Math.floor(80/HX_Q.length));await say('漢軒',q.ok,POR.hx)}else{await hurt();await say('漢軒',q.ng,POR.hx);if(hearts<=0)return false}}
-  await say('漢軒','還沒結束。想打倒我，就讓我掉進坑裡吧！',POR.hx);
-  await say('','必殺技：挖洞陷阱！在老師前面的地上挖洞，讓他掉進去一次！');
-  $('dlg').hidden=true;
-  while(!(await digGame())){await hurt();if(hearts<=0)return false;await say('','時間到了！再挑戰一次。');$('dlg').hidden=true}
+    if(ok){await hitBoss(Math.ceil(100/HX_Q.length));await say('漢軒',q.ok,POR.hx)}else{await hurt();await say('漢軒',q.ng,POR.hx);if(hearts<=0)return false}}
   await hitBoss(100);await say('漢軒','……酷。',POR.hx);return true;
 }
 async function bossTA(){
