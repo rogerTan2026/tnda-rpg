@@ -1225,7 +1225,7 @@ let BGB=null;function render(){
   let cx=0,cy=0,list=[];
   if(mode==='intro'){L.clearRect(0,0,VW,VH);drawIntroScene();list=introFx;for(const f of introFx){if(f.meta.name==='Rain'){f.options.x=VW/2;f.options.y=f.top?VH-186:VH-6}}}
   else if(mode==='battle'&&boss){drawBattleScene();list=fxs.filter(f=>f.tag==='b')}
-  else{[cx,cy]=camera();drawMapScene(cx,cy);drawClouds(cx,cy);leaves.options.x=cx+VW/2;leaves.options.y=cy+VH+14;list=fxs.filter(f=>f.tag!=='b')}
+  else{[cx,cy]=camera();drawMapScene(cx,cy);drawClouds(cx,cy);leaves.options.x=cx+VW/2+10;leaves.options.y=cy+182;list=fxs.filter(f=>f.tag!=='b')}
   const img=L.getImageData(0,0,VW,VH);const u=new Uint32Array(img.data.buffer);if(!BGB||BGB.length!==u.length)BGB=new Uint32Array(u.length);BGB.set(u);const bg=BGB;
   frame.ox=cx;frame.oy=cy;clearFrame(frame);for(const f of list)f.draw(frame,f.layer);composite(frame,img.data,bg);L.putImageData(img,0,0);
   if(mode==='map'&&!chestOpen){const ch=ents.find(e=>e.chest);if(ch)drawEnt(ch,cx,cy)}
