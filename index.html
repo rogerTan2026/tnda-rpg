@@ -860,7 +860,7 @@ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(GND[y][x]!==',')continue;
   if(y>=91||(nearW&&y>=VTOP))GND[y][x]='.'}
 const HOUSE=[[52,53,54],[64,65,66],[72,74,75]];
 for(let j=0;j<3;j++)for(let i=0;i<3;i++)OBJ[80+j][3+i]={t:HOUSE[j][i],block:1,house:1};
-[[2,86,80],[3,86,81],[4,86,81],[5,86,82]].forEach(([x,y,t])=>OBJ[y][x]={t,block:1});
+
 OBJ[89][12]={t:83,block:1,sign:1};OBJ[80][16]={t:94,block:1};
 const near=(x,y,r)=>{for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(PATH.has((x+dx)+','+(y+dy)))return true;return false};
 for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){if(GND[y][x]!==','||OBJ[y][x])continue;const h=hash2(x*7,y*13),k=hash2(x*3+1,y*5+2);
@@ -933,7 +933,7 @@ const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const ents=[
  {x:6,y:83,img:'staff',solid:1,talk:staffTalk},
  {x:2,y:88,img:'stu3',solid:1,talk:async()=>{await say('學員','我昨天也熬夜做專題，醒來就在這裡了……你也是嗎？',POR.stu3)}},
- {x:16,y:91,img:'stu4',solid:1,talk:async()=>{await say('學員','聽說山頂上藏著一件寶物，不知道是什麼。',POR.stu4);await say('學員','還有人說，山上常常看到一隻玳瑁色的貓，一靠近就跑掉了……',POR.stu4);await say('學員','先去紅屋頂房子找櫃台報到吧！',POR.stu4)}},
+ {x:15,y:90,img:'stu4',solid:1,talk:async()=>{await say('學員','聽說山頂上藏著一件寶物，不知道是什麼。',POR.stu4);await say('學員','還有人說，山上常常看到一隻玳瑁色的貓，一靠近就跑掉了……',POR.stu4);await say('學員','先去紅屋頂房子找櫃台報到吧！',POR.stu4)}},
  {x:14,y:82,img:'stu1',solid:1,talk:async()=>{await say('學員',GUESSES[Math.random()*GUESSES.length|0],POR.stu1)}},
  {x:MARK.s[1][0],y:MARK.s[1][1],img:'stu2',solid:1,talk:async()=>{await say('學員','守衛出的題目，都是這學期上過的內容喔。',POR.stu2);await say('學員','守衛會叫你擲骰子決定考幾題，答對三分之二就過關，全部答對可以拿金星。過關後也能回去重打喔。',POR.stu2);await say('學員','對了，我上山的時候好像把課堂筆記弄丟了……你有看到嗎？',POR.stu2)}},
  {x:MARK.s[0][0],y:MARK.s[0][1],img:'stu1',solid:1,talk:async()=>{await say('學員','山腳這一區有四位守衛，先找誰都可以。',POR.stu1);await say('學員','四位都過關，北邊的山門才會打開。走不通的路別急，岔路裡常常藏著東西喔。',POR.stu1)}},
@@ -1410,7 +1410,7 @@ function update(dt){clock+=dt;flashW=Math.max(0,flashW-dt*2.5);shake=Math.max(0,
     if(!p.moving&&!lock&&held.length){const d=held[held.length-1];p.dir=d;const [dx,dy]=DIRS[d];const nx=p.x+dx,ny=p.y+dy;const b=blocked(nx,ny);
       if(!b){p.moving=true;p.t=0;p.from=[p.x,p.y];p.to=[nx,ny];snd((nx+ny)%2?'step1':'step2',.22)}else if((b.bump||b.gate!=null)&&b.talk)run(b.talk);else if(b.house)run(houseTalk)}}}
 async function houseTalk(){await say('','這個只是裝飾，進不去。')}
-let stepN=0;function afterStep(){zoneCheck();if(++stepN%5===0)save();if(!summitDone&&p.y<=4)run(summit)}
+let stepN=0,boatNear=false;function afterStep(){zoneCheck();{const n=p.y>=93&&Math.abs(p.x-8)<=1;if(n&&!boatNear)run(async()=>{await say('？？？','想跑？門都沒有。')});boatNear=n}if(++stepN%5===0)save();if(!summitDone&&p.y<=4)run(summit)}
 let lastT=performance.now();
 const MGEL=$('mg');let _mo=false;function loop(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;const mo=!MGEL.hidden;if(mo!==_mo){_mo=mo;document.body.classList.toggle('mgo',mo)}if(!mo){update(dt);render();drawMini()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
