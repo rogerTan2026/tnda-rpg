@@ -1546,6 +1546,7 @@ $('startForm').addEventListener('submit',e=>{e.preventDefault();auInit();const n
   setTimeout(()=>snd('start',.5),60);name=nm;try{localStorage.setItem('tnda-name',name);localStorage.removeItem(SKEY)}catch(e){}
   $('nameIn').blur();$('title').hidden=true;if(GMODE==='board'){startBoard();return}if(GMODE==='mix'){BM.segs=[false,false,false];BM.cash=30;mixHide()}p.fx=p.x;p.fy=p.y;lock=false;run(intro)});
 {const fit=()=>{const t=document.querySelector('#title .tcourse'),f=$('startForm');if(t&&f){const r=document.createRange();r.selectNodeContents(t);f.style.width=Math.ceil(r.getBoundingClientRect().width)+'px'}};fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)}
+{const place=()=>{const b=$('muteBtn');if(!b)return;if(document.body.classList.contains('board')){b.style.top='';return}const h=$('hud'),c=$('cardBtn');const r=c&&!h.hidden?c.getBoundingClientRect():null;b.style.top=(r&&r.height?Math.round(r.bottom+6):56)+'px'};setInterval(place,300);addEventListener('resize',place)}
 let GMODE='mix';document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{GMODE=b.dataset.m;snd('sel',.4);document.querySelectorAll('.mode').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')})}));
 {const sv=loadSave();if(sv){const b=$('contBtn');b.hidden=false;b.addEventListener('click',()=>{applySave(sv);$('title').hidden=true;$('hud').hidden=false;hud();lock=false;
   toast(`歡迎回來，${name}！已通過 ${STAGES.filter(s=>s.done).length}/${STAGES.length} 關`)})}}
